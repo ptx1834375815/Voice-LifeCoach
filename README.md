@@ -1,34 +1,58 @@
 # Digital Secretary / 数字秘书 (`Voice-LifeCoach`)
 
-**English** | [中文](#中文说明)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-142B44.svg)](LICENSE)
+[![Privacy: Local-First](https://img.shields.io/badge/Privacy-100%25_Local--First-1E4E79.svg)]()
+[![Loop: 30-Min Guidance](https://img.shields.io/badge/Coaching-Every_30_Minutes-2F3E4E.svg)]()
+
+**English** | [中文文档](#中文文档)
 
 ![Overview Architecture](assets/overview.png)
 
-> **Your 24/7 Local AI Chief of Staff: Continuous Voice Capture → Personal History → 30-Minute Actionable Guidance**
+> **Your 24/7 Local AI Chief of Staff: Continuous Voice Capture → Personal Life History → Proactive 30-Minute Action Guidance.**
 
-A privacy-first, local-first **Digital Secretary** system: continuously capture your spoken thoughts on mobile, automatically transcribe and archive them into a searchable personal `History`, and receive **proactive 30-minute push guidance** telling you what to do next based on your real-time progress and goals.
+Great ideas vanish in 5 minutes, and daily plans drift by noon. **Digital Secretary** runs silently on your phone and local machine: it continuously records your spoken thoughts, transcribes them into a searchable personal `History`, and **proactively messages you every 30 minutes** with what you should do next based on your real-time context and long-term goals.
 
-### Core Loop
-1. **Real-Time Capture (`android/`)**: Always-on mobile recording with silent background upload to your local server.
-2. **Personal History (`lifecoach/transcribe.py` + `pipeline.py`)**: Automatic local transcription and continuous timeline archiving.
-3. **30-Minute Proactive Guidance (`lifecoach/advisor.py` + `push.py`)**: Evaluates your recent history against your priorities every 30 minutes and pushes concise "next-step" reminders to your phone/Feishu.
+### Why Digital Secretary? (Before vs After)
+
+| Dimension | Traditional Note-Taking / Todo Apps | Digital Secretary (`Voice-LifeCoach`) |
+|---|---|---|
+| **Capture Friction** | Must stop, unlock phone, type manually | **Zero-friction always-on mobile voice** (`android/`) |
+| **Memory Continuity** | Fragmented notes nobody ever re-reads | **Continuous local `History` timeline** (`lifecoach/pipeline.py`) |
+| **Execution Coaching** | Passive lists; easy to procrastinate | **Proactive 30-minute push nudges** (`advisor.py` + `push.py`) |
+| **Data Privacy** | Uploaded to third-party SaaS clouds | **100% local server & storage**, zero personal audio leaked |
+
+### Repository Structure
+```text
+Voice-LifeCoach/
+├── android/         # Termux/Android always-on recording & silent upload scripts
+├── lifecoach/       # Local HTTP receiver, ASR transcriber, supervisor, 30-min advisor & Feishu push
+├── tests/           # Offline E2E & ASR comparison scripts
+├── start.sh         # One-command daemon startup
+└── .env.example     # Local port & LLM endpoint configuration template
+```
 
 ---
 
-## 中文说明
+## 中文文档
 
-> **数字秘书：24 小时随身实时录音 → 沉淀个人 History → 每半小时主动提醒“下一步该做什么”**
+> **24 小时随身 AI 数字秘书：实时录音 → 沉淀连续个人 History → 每 30 分钟主动推送“下一步该做什么”**
 
-一套全本地、隐私可控的**个人 AI 数字秘书（Digital Secretary）**系统：通过手机全天候实时录音与静默上传，自动转写并构建连续的个人 `History` 时间线；后台守护进程每隔 **30 分钟**结合你刚刚说过的话、做过的事与既定目标进行推演，主动向你的手机/飞书推送清晰、可执行的下一步行动指导。
-
-### 核心闭环
-1. **实时随身采集（`android/`）**：手机全天候分段录音，后台静默回传至本地接收端；
-2. **个人 History 沉淀（`lifecoach/`）**：本地自动语音转写、去噪归档，形成可检索的个人数字时间线；
-3. **每 30 分钟主动指导（`advisor.py` + `push.py`）**：基于最新 History 识别偏航与卡点，每半小时主动推送一条精炼的下一步行动建议，形成持续纠偏闭环。
+科研与高强度工作中最宝贵的灵感往往转瞬即逝，而一天的计划常常在不知不觉中偏航。**数字秘书（Voice-LifeCoach）** 是一套全本地、隐私可控的随身协同系统：
+1. **无感实时采集（`android/`）**：手机后台持续分段录音，静默上传至你自己的本地服务器；
+2. **个人 History 沉淀（`lifecoach/`）**：本地守护进程自动语音转写、去噪归档，形成完整的个人数字时间线；
+3. **每 30 分钟主动纠偏与指导（`advisor.py` + `push.py`）**：结合你刚刚说过的话、做过的事与既定目标，每半小时主动向手机/飞书推送一条精炼、可执行的“下一步行动指令”。
 
 ---
 
-## License & Commercial Use / 协议与商业授权
+## Ecosystem / 配套开源生态
 
-- **Open Source (AGPL-3.0)**: Free for academic, personal, and open-source use under **GNU AGPL v3.0**. Any modified version or network service deployment must also be open-sourced under AGPL-3.0.
-- **Commercial License**: For closed-source commercial use, private deployment, or consulting, please open a GitHub Issue to request a commercial license.
+| Repository | Role | Positioning |
+|---|---|---|
+| **[Research-Agent-Hub](https://github.com/ptx1834375815/Research-Agent-Hub)** | Multi-Agent Research OS | 4-layer LLM orchestrator (`tmux` + `aoe` + Feishu + Failover) |
+| **[Voice-LifeCoach](https://github.com/ptx1834375815/Voice-LifeCoach)** | Digital Secretary (数字秘书) | 24/7 voice capture → personal `History` → 30-min proactive coaching |
+| **[Geo-Academic-Toolbox](https://github.com/ptx1834375815/Geo-Academic-Toolbox)** | Publishing Pipeline | Single-source `LaTeX/Markdown → Double-Spaced DOCX & PDF` |
+
+## License & Commercial Use / 开源协议与商业授权
+
+- **Open Source (`AGPL-3.0-only`)**: Free for academic, personal, and open-source use. Any modified version or network service deployment must also be open-sourced under AGPL-3.0.
+- **Commercial License**: For closed-source commercial use, private deployment, or enterprise consulting, please open a GitHub Issue to request a commercial license.
