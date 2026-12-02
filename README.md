@@ -1,5 +1,8 @@
 # Voice-LifeCoach（录音人生）
 
+
+![Overview Architecture](assets/overview.png)
+
 **English** | [中文](#中文说明)
 
 > **Turn Daily Voice Memos into a Structured Personal Knowledge Base Automatically**
