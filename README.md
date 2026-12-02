@@ -1,37 +1,34 @@
-# Voice-LifeCoach（录音人生）
-
-
-![Overview Architecture](assets/overview.png)
+# Digital Life / 数字人生 (`Voice-LifeCoach`)
 
 **English** | [中文](#中文说明)
 
-> **Turn Daily Voice Memos into a Structured Personal Knowledge Base Automatically**
+![Overview Architecture](assets/overview.png)
 
-An end-to-end, privacy-first local pipeline: record voice memos on your phone → silent HTTP upload to your local server → automatic ASR transcription → daily AI reflection and structured knowledge archiving.
+> **Real-Time Continuous Audio Capture → Personal Life History → 30-Minute Actionable AI Coaching**
 
-### Workflow
-1. **Frictionless Capture**: One-tap mobile recording and background upload (`android/`).
-2. **Local Transcription & Supervisor**: Always-on daemon (`lifecoach/supervisor.py`) handles transcription, cleaning, and archiving.
-3. **Daily Synthesis**: Extracts actionable todos, key ideas, and structured daily reviews.
+A privacy-first, local-first **Digital Life** system: continuously capture your daily voice context on mobile, transcribe and archive it into a searchable personal `History`, and receive **real-time, 30-minute push guidance** telling you what to do next based on your actual progress and goals.
+
+### Core Loop
+1. **Real-Time Capture (`android/`)**: Always-on mobile recording with silent background upload to your local server.
+2. **Personal History (`lifecoach/transcribe.py` + `pipeline.py`)**: Automatic local transcription and continuous timeline archiving.
+3. **30-Minute Real-Time Coaching (`lifecoach/advisor.py` + `push.py`)**: Evaluates your recent history against your priorities every 30 minutes and pushes concise "next-step" guidance directly to your phone/Feishu.
 
 ---
 
 ## 中文说明
 
-> **把每天随口说的话，自动沉淀为结构化个人知识库**
+> **数字人生：实时录音 → 沉淀个人 History → 每半小时实时推送“下一步该做什么”**
 
-全本地隐私可控的端到端语音复盘工具链：手机随时录音 → 静默上传本地接收端 → 自动语音转写 → AI 每日结构化复盘与灵感归档。
+一套全本地、隐私可控的**数字人生（Digital Life）**实时协同系统：通过手机全天候实时录音与静默上传，自动转写并构建连续的个人 `History` 时间线；后台守护进程每隔 **30 分钟**结合你刚刚说过的话、做过的事与长期目标进行实时推演，主动向你推送清晰、可执行的下一步行动指导。
 
-### 核心工作流
-1. **无感采集**（`android/`）：手机快捷脚本一键录音并后台上传；
-2. **本地守护与转写**（`lifecoach/`）：常驻 `supervisor` 自动转写、清洗、归档；
-3. **每日复盘**：自动提炼今日核心想法、待办清单与长期洞见。
+### 核心闭环
+1. **实时无感采集（`android/`）**：手机全天候分段录音，后台静默回传至本地接收端；
+2. **个人 History 沉淀（`lifecoach/`）**：本地自动语音转写、去噪归档，形成可检索的个人数字时间线；
+3. **每 30 分钟实时指导（`advisor.py` + `push.py`）**：基于最新 History 识别偏航与卡点，每半小时向手机/飞书推送一条精炼的下一步行动建议。
 
 ---
 
 ## License & Commercial Use / 协议与商业授权
 
 - **Open Source (AGPL-3.0)**: Free for academic, personal, and open-source use under **GNU AGPL v3.0**. Any modified version or network service deployment must also be open-sourced under AGPL-3.0.
-- **Commercial License**: If your company/organization wishes to use this project in a **closed-source / proprietary** product or requires **custom deployment & consulting**, please open a GitHub Issue or contact the author for a commercial license.
-- **开源协议（AGPL-3.0）**：个人学习、科研及开源项目可免费使用；任何修改、二次分发或作为网络服务部署，均须同样按 AGPL-3.0 开源。
-- **商业闭源授权**：企业或机构如需**闭源商用、私有化部署或定制开发**，请通过 GitHub Issue 或作者主页联系获取商业授权。
+- **Commercial License**: For closed-source commercial use, private deployment, or consulting, please open a GitHub Issue to request a commercial license.
