@@ -2,15 +2,15 @@
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-142B44.svg)](LICENSE)
 [![Privacy: Local-First](https://img.shields.io/badge/Privacy-100%25_Local--First-1E4E79.svg)]()
-[![Loop: 30-Min Guidance](https://img.shields.io/badge/Coaching-Every_30_Minutes-2F3E4E.svg)]()
+[![Mode: Need-Aware](https://img.shields.io/badge/Coaching-Need--Aware_Proactive-2F3E4E.svg)]()
 
 **English** | [中文文档](#中文文档)
 
 ![Overview Architecture](assets/overview.png)
 
-> **Your 24/7 Local AI Chief of Staff: Continuous Voice Capture → Personal Life History → Proactive 30-Minute Action Guidance.**
+> **Your 24/7 Local AI Chief of Staff: Continuous Voice Capture → Personal Life History → Need-Aware Proactive Action Guidance.**
 
-Great ideas vanish in 5 minutes, and daily plans drift by noon. **Digital Secretary** runs silently on your phone and local machine: it continuously records your spoken thoughts, transcribes them into a searchable personal `History`, and **proactively messages you every 30 minutes** with what you should do next based on your real-time context and long-term goals.
+Great ideas vanish in 5 minutes, and daily plans drift by noon. **Digital Secretary** runs silently on your phone and local machine: it continuously records your spoken thoughts, transcribes them into a searchable personal `History`, and **stays silently in the background and **proactively messages you only when it detects you are stuck, drifting, or truly need guidance** on what to do next.
 
 ### Why Digital Secretary? (Before vs After)
 
@@ -18,7 +18,7 @@ Great ideas vanish in 5 minutes, and daily plans drift by noon. **Digital Secret
 |---|---|---|
 | **Capture Friction** | Must stop, unlock phone, type manually | **Zero-friction always-on mobile voice** (`android/`) |
 | **Memory Continuity** | Fragmented notes nobody ever re-reads | **Continuous local `History` timeline** (`lifecoach/pipeline.py`) |
-| **Execution Coaching** | Passive lists; easy to procrastinate | **Proactive 30-minute push nudges** (`advisor.py` + `push.py`) |
+| **Execution Coaching** | Passive lists; easy to procrastinate | **Need-aware proactive nudges (silent when focused)** (`advisor.py` + `push.py`) |
 | **Data Privacy** | Uploaded to third-party SaaS clouds | **100% local server & storage**, zero personal audio leaked |
 
 ### Repository Structure
@@ -35,12 +35,12 @@ Voice-LifeCoach/
 
 ## 中文文档
 
-> **24 小时随身 AI 数字秘书：实时录音 → 沉淀连续个人 History → 每 30 分钟主动推送“下一步该做什么”**
+> **24 小时随身 AI 数字秘书：实时录音 → 沉淀连续个人 History → 静默守护，判断你需要帮助时主动推送“下一步该做什么”**
 
 科研与高强度工作中最宝贵的灵感往往转瞬即逝，而一天的计划常常在不知不觉中偏航。**数字秘书（Voice-LifeCoach）** 是一套全本地、隐私可控的随身协同系统：
 1. **无感实时采集（`android/`）**：手机后台持续分段录音，静默上传至你自己的本地服务器；
 2. **个人 History 沉淀（`lifecoach/`）**：本地守护进程自动语音转写、去噪归档，形成完整的个人数字时间线；
-3. **每 30 分钟主动纠偏与指导（`advisor.py` + `push.py`）**：结合你刚刚说过的话、做过的事与既定目标，每半小时主动向手机/飞书推送一条精炼、可执行的“下一步行动指令”。
+3. **按需主动介入指导（`advisor.py` + `push.py`）**：平时静默陪伴不打扰；一旦从实时语音与上下文中判断你遇到卡壳、纠结、偏航或需要提醒时，立即向手机/飞书推送一条精炼、可执行的“下一步行动建议”。
 
 ---
 
